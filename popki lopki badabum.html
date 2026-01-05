@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Task Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4b0000, #8b0000, #ff0000);
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: rgba(0,0,0,0.4);
+    }
+    header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        color: #ff6b6b;
+        text-shadow: 1px 1px 3px #000;
+    }
+    main {
+        max-width: 400px;
+        margin: 20px auto;
+        background-color: rgba(0,0,0,0.5);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px #800000;
+    }
+    input[type="text"] {
+        width: 70%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        margin-right: 5px;
+        background-color: #330000;
+        color: #fff;
+    }
+    input[type="text"]::placeholder {
+        color: #ff9999;
+    }
+    button {
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: none;
+        background-color: #ff4c4c;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #ff0000;
+        transform: scale(1.05);
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+    li {
+        background-color: rgba(255,255,255,0.1);
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+    li.completed {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+    li button {
+        padding: 5px 10px;
+        font-size: 0.9em;
+        background-color: #800000;
+        color: #fff;
+    }
+    li button:hover {
+        background-color: #ff0000;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Task Tracker</h1>
+    <p>Behalte deine Aufgaben im Blick!</p>
+</header>
+
+<main>
+    <div>
+        <input type="text" id="taskInput" placeholder="Neue Aufgabe...">
+        <button onclick="addTask()">Hinzufügen</button>
+    </div>
+    <ul id="taskList"></ul>
+</main>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+function saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+function renderTasks() {
+    const taskList = document.getElementById('taskList');
+    taskList.innerHTML = '';
+    tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.textContent = task.text;
+        if(task.completed) li.classList.add('completed');
+        li.addEventListener('click', () => {
+            tasks[index].completed = !tasks[index].completed;
+            saveTasks();
+            renderTasks();
+        });
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Löschen';
+        delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tasks.splice(index,1);
+            saveTasks();
+            renderTasks();
+        });
+        li.appendChild(delBtn);
+        taskList.appendChild(li);
+    });
+}
+
+function addTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+    if(text !== '') {
+        tasks.push({text: text, completed: false});
+        saveTasks();
+        renderTasks();
+        input.value = '';
+    }
+}
+
+renderTasks();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fußball: Nächste Spiele</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4b0000, #8b0000, #ff0000);
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 30px;
+        background: rgba(0,0,0,0.4);
+        border-bottom: 3px solid #e63946;
+    }
+    header h1 {
+        margin: 0;
+        font-size: 2.5em;
+        color: #ff6b6b;
+        text-shadow: 1px 1px 3px #000;
+    }
+    main {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 10px;
+    }
+    .match {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0,0,0,0.5);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-left: 6px solid #e63946;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+    .match:hover {
+        background: rgba(0,0,0,0.7);
+    }
+    .team {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .team img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: #fff;
+    }
+    .teams-text {
+        font-weight: bold;
+        font-size: 1.1em;
+        color: #f1faee;
+    }
+    .match-time {
+        font-size: 1em;
+        color: #ffbaba;
+        white-space: nowrap;
+    }
+    .league {
+        font-size: 0.9em;
+        color: #f1faee;
+        margin-left: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Nächste Fußballspiele</h1>
+</header>
+
+<main id="matches">
+    <!-- Здесь будут матчи -->
+</main>
+
+<script>
+// JSON данные (взяты из твоего примера)
+const matchesData = [
+  {
+    "name": "Nottingham Forest vs Chelsea",
+    "starting_at": "2025-10-18 11:30:00",
+    "league": {"name":"Premier League"},
+    "participants": [
+      {"name":"Nottingham Forest","image_path":"https://cdn.sportmonks.com/images/soccer/teams/31/63.png"},
+      {"name":"Chelsea","image_path":"https://cdn.sportmonks.com/images/soccer/teams/18/18.png"}
+    ]
+  },
+  {
+    "name": "Brighton & Hove Albion vs Newcastle United",
+    "starting_at": "2025-10-18 14:00:00",
+    "league": {"name":"Premier League"},
+    "participants": [
+      {"name":"Brighton & Hove Albion","image_path":"https://cdn.sportmonks.com/images/soccer/teams/14/78.png"},
+      {"name":"Newcastle United","image_path":"https://cdn.sportmonks.com/images/soccer/teams/20/20.png"}
+    ]
+  },
+  {
+    "name": "Burnley vs Leeds United",
+    "starting_at": "2025-10-18 14:00:00",
+    "league": {"name":"Premier League"},
+    "participants": [
+      {"name":"Burnley","image_path":"https://cdn.sportmonks.com/images/soccer/teams/27/27.png"},
+      {"name":"Leeds United","image_path":"https://cdn.sportmonks.com/images/soccer/teams/7/71.png"}
+    ]
+  },
+  {
+    "name": "Crystal Palace vs AFC Bournemouth",
+    "starting_at": "2025-10-18 14:00:00",
+    "league": {"name":"Premier League"},
+    "participants": [
+      {"name":"Crystal Palace","image_path":"https://cdn.sportmonks.com/images/soccer/teams/19/51.png"},
+      {"name":"AFC Bournemouth","image_path":"https://cdn.sportmonks.com/images/soccer/teams/20/52.png"}
+    ]
+  }
+];
+
+// Функция для отображения матчей
+function displayMatches(matches) {
+    const container = document.getElementById('matches');
+    container.innerHTML = '';
+    matches.forEach(match => {
+        const matchEl = document.createElement('div');
+        matchEl.classList.add('match');
+
+        matchEl.innerHTML = `
+            <div class="team">
+                <img src="${match.participants[0].image_path}" alt="${match.participants[0].name}">
+                <div class="teams-text">${match.participants[0].name}</div>
+            </div>
+            <div class="match-time">${new Date(match.starting_at).toLocaleString('de-DE')}</div>
+            <div class="team">
+                <div class="teams-text">${match.participants[1].name}</div>
+                <img src="${match.participants[1].image_path}" alt="${match.participants[1].name}">
+            </div>
+            <div class="league">${match.league.name}</div>
+        `;
+
+        container.appendChild(matchEl);
+    });
+}
+
+// Отображаем матчи
+displayMatches(matchesData);
+</script>
+
+</body>
+</html>
+
